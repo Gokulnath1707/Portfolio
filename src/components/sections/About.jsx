@@ -26,14 +26,31 @@ export default function About() {
               <p className="text-base text-ink-muted leading-relaxed">{para}</p>
             </ScrollReveal>
           ))}
-          <Link
-            to="/poem-book"
-            className="inline-flex w-fit items-center gap-2 rounded-xl bg-accent px-5 py-3
-              text-sm font-semibold text-white transition-colors hover:bg-accent/90"
-          >
-            <BookOpen size={19} strokeWidth={1.75} aria-hidden />
-            Read my book
-          </Link>
+          <div className="flex flex-col gap-6 pt-1 sm:flex-row sm:items-center sm:justify-between">
+            <Link
+              to="/poem-book"
+              className="inline-flex w-fit shrink-0 items-center gap-2 rounded-xl bg-accent px-5 py-3
+                text-base font-semibold text-white transition-colors hover:bg-accent/90"
+            >
+              <BookOpen size={20} strokeWidth={1.75} aria-hidden />
+              Read my book
+            </Link>
+
+            <ul className="grid grid-cols-2 gap-x-7 gap-y-4" role="list">
+              {about.quickFacts.map(({ label, value }) => {
+                const Icon = FACT_ICONS[label] || MapPin;
+                return (
+                  <li key={label} className="flex items-start gap-2.5">
+                    <Icon size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-accent" aria-hidden />
+                    <div>
+                      <span className="text-sm font-semibold uppercase tracking-wide text-ink-muted">{label}</span>
+                      <p className="text-base text-ink">{value}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
 
         {/* Right column — photo + quick facts */}
@@ -48,8 +65,8 @@ export default function About() {
                 frontImage={about.photo}
                 backImage="/images/gklogo.jpg"
                 imageFit="contain"
-                cardColor="#EFEBE3"
-                strapColor="#C4622D"
+                cardColor="#1C1C1A"
+                strapColor="#E07A42"
                 size={0.7}
                 interactive={!reduced}
                 intro={!reduced}
@@ -58,23 +75,6 @@ export default function About() {
             </div>
           </ScrollReveal>
 
-          {/* Quick facts */}
-          <ScrollReveal direction="left" delay={200} reducedMotion={reduced}>
-            <ul className="flex flex-col gap-3" role="list">
-              {about.quickFacts.map(({ label, value }) => {
-                const Icon = FACT_ICONS[label] || MapPin;
-                return (
-                  <li key={label} className="flex items-start gap-3">
-                    <Icon size={16} strokeWidth={1.75} className="text-accent mt-0.5 shrink-0" aria-hidden />
-                    <div>
-                      <span className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{label}</span>
-                      <p className="text-sm text-ink">{value}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </ScrollReveal>
         </div>
       </div>
     </SectionWrapper>

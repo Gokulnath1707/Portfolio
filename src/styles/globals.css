@@ -163,6 +163,44 @@
 
 /* ---- Utility layer additions ---- */
 @layer utilities {
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 76% 38%, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 24rem), radial-gradient(circle at 18% 78%, color-mix(in srgb, var(--color-accent) 8%, transparent), transparent 25rem);
+  }
+  .hero-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: .38;
+    background-image: linear-gradient(color-mix(in srgb, var(--color-border) 55%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-border) 55%, transparent) 1px, transparent 1px);
+    background-size: 3.5rem 3.5rem;
+    mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+  }
+  .hero-backdrop--dark { opacity: .8; }
+  .hero-portrait {
+    isolation: isolate;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 40%, var(--color-border));
+    background: linear-gradient(145deg, color-mix(in srgb, var(--color-accent) 23%, var(--color-surface)), var(--color-surface) 60%);
+    box-shadow: 1.1rem 1.1rem 0 color-mix(in srgb, var(--color-accent) 13%, transparent), 0 1.5rem 3rem rgba(28, 20, 15, .16);
+  }
+  .hero-portrait::after {
+    content: '';
+    position: absolute;
+    z-index: 20;
+    inset: .6rem;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .hero-portrait__halo { position: absolute; z-index: 1; width: 72%; aspect-ratio: 1; top: 17%; border-radius: 999px; background: color-mix(in srgb, var(--color-accent) 33%, var(--color-accent-muted)); }
+  .hero-portrait__eyebrow, .hero-portrait__caption { position: absolute; z-index: 30; font-size: .6rem; font-weight: 700; letter-spacing: .16em; color: var(--color-ink); }
+  .hero-portrait__eyebrow { top: 1.5rem; left: 1.4rem; }
+  .hero-portrait__caption { right: -2.35rem; bottom: 3.8rem; transform: rotate(-90deg); transform-origin: center; }
+  .hero-portrait__image { filter: drop-shadow(0 .75rem .5rem rgba(20, 15, 12, .2)); }
+
   /* Hide scrollbar but keep functionality */
   .scrollbar-hide {
     -ms-overflow-style: none;

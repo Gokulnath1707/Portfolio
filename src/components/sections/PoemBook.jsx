@@ -94,6 +94,7 @@ export default function PoemBook() {
   const bookElementRef = useRef(null);
   const viewerRef = useRef(null);
   const flipbookRef = useRef(null);
+  const touchStartRef = useRef(null);
   const canvasCacheRef = useRef(new Map());
   const renderedPagesRef = useRef(new Set());
   const renderingPagesRef = useRef(new Map());
@@ -324,6 +325,35 @@ export default function PoemBook() {
       flipbookRef.current?.flipNext();
     }
   };
+  const handleBookTouchStart = event => {
+    const touch = event.changedTouches[0];
+    if (touch) {
+      touchStartRef.current = {
+        x: touch.clientX,
+        y: touch.clientY,
+        time: Date.now(),
+      };
+    }
+  };
+  const handleBookTouchEnd = event => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    const touch = event.changedTouches[0];
+    if (!start || !touch || Date.now() - start.time >= 250) return;
+    if (Math.hypot(touch.clientX - start.x, touch.clientY - start.y) > 10) return;
+
+    const container = event.currentTarget;
+    const bounds = container.getBoundingClientRect();
+    if (touch.clientX < bounds.left || touch.clientX > bounds.right) return;
+
+    if (event.cancelable) event.preventDefault();
+    container.focus({ preventScroll: true });
+    if (touch.clientX < bounds.left + bounds.width / 2) {
+      flipbookRef.current?.flipPrev();
+    } else {
+      flipbookRef.current?.flipNext();
+    }
+  };
   const handleFullscreen = async () => {
     const viewer = viewerRef.current;
     if (!viewer || !fullscreenSupported) return;
@@ -380,7 +410,7 @@ export default function PoemBook() {
                 <p>Loading your book...</p>
               </div>
               <div className="poem-book__loading-controls" aria-hidden="true" />
-              <p className="poem-book__hint">Swipe or drag to turn pages</p>
+              <p className="poem-book__hint">Tap, swipe, or drag to turn pages</p>
             </>
           ) : (
             <>
@@ -400,6 +430,8 @@ export default function PoemBook() {
                   aria-label="Interactive poem book. Use the left and right arrow keys to turn pages."
                   tabIndex={0}
                   onKeyDown={handleBookKeyDown}
+                  onTouchStart={handleBookTouchStart}
+                  onTouchEnd={handleBookTouchEnd}
                 />
               </div>
               <div className="poem-book__toolbar">
@@ -445,7 +477,7 @@ export default function PoemBook() {
                 </div>
               </div>
               {!hasFlipped && (
-                <p className="poem-book__hint">Swipe or drag to turn pages</p>
+                <p className="poem-book__hint">Tap, swipe, or drag to turn pages</p>
               )}
             </>
           )}

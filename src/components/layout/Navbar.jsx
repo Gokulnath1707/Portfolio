@@ -1,7 +1,6 @@
 // Navbar.jsx — sticky top nav with anchor links, theme toggle, resume button, mobile menu
 import { useState, useEffect } from 'react';
 import { Menu, X, FileDown } from 'lucide-react';
-import ThemeToggle from '../ui/ThemeToggle';
 import GooeyNav from '../GooeyNav';
 
 const NAV_LINKS = [
@@ -14,7 +13,7 @@ const NAV_LINKS = [
   { label: 'Contact',    href: '#contact' },
 ];
 
-export default function Navbar({ theme, toggleTheme }) {
+export default function Navbar({ theme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -61,9 +60,8 @@ export default function Navbar({ theme, toggleTheme }) {
             className="gooey-nav--desktop-only"
           />
 
-          {/* Right side: theme toggle + resume */}
+          {/* Right side: resume */}
           <div className="hidden lg:flex items-center gap-3">
-            <ThemeToggle theme={theme} toggle={toggleTheme} />
             <a
               href="/resume.pdf"
               download
@@ -76,9 +74,8 @@ export default function Navbar({ theme, toggleTheme }) {
             </a>
           </div>
 
-          {/* Mobile: theme toggle + hamburger */}
+          {/* Mobile menu */}
           <div className="flex lg:hidden items-center gap-2">
-            <ThemeToggle theme={theme} toggle={toggleTheme} />
             <button
               onClick={() => setMenuOpen(o => !o)}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}

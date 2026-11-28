@@ -95,6 +95,7 @@ const SplitFlapText = ({
   flipDuration = 0.12,
   stagger = 0.06,
   cycleDelay = 2400,
+  finalDelay,
   charset = 'alphanumeric',
   flipsPerChar = 8,
   tileColor = '#111827',
@@ -141,11 +142,12 @@ const SplitFlapText = ({
       flipMs: Math.max(40, (Number(flipDuration) || 0.12) * 1000),
       staggerMs: Math.max(0, (Number(stagger) || 0) * 1000),
       holdMs: Math.max(400, Number(cycleDelay) || 2400),
+      finalHoldMs: Math.max(0, Number.isFinite(Number(finalDelay)) ? Number(finalDelay) : Number(cycleDelay) || 2400),
       flips: Math.max(0, Math.floor(Number(flipsPerChar) || 0)),
       glyphs: resolveCharset(charset),
       order
     }),
-    [flipDuration, stagger, cycleDelay, flipsPerChar, charset, order]
+    [flipDuration, stagger, cycleDelay, finalDelay, flipsPerChar, charset, order]
   );
   const timingRef = useRef(timing);
 
@@ -293,7 +295,9 @@ const SplitFlapText = ({
         }
 
         const duration = show(nextIndex % normalizedPhrases.length);
-        scheduleNext(timingRef.current.holdMs + duration);
+        const isFinalPhrase = !loop && nextIndex + 1 >= normalizedPhrases.length;
+        const hold = isFinalPhrase ? timingRef.current.finalHoldMs : timingRef.current.holdMs;
+        scheduleNext(hold + duration);
       }, delay);
     };
 

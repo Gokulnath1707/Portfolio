@@ -4,7 +4,7 @@ import PoemBook from '../components/sections/PoemBook';
 
 export default function PoemBookPage() {
   return (
-    <main className="pt-16">
+    <main className="poem-book-page__main pt-16">
       <div className="mx-auto max-w-content px-4 pt-6 sm:px-6 lg:px-8">
         <Link
           to="/"

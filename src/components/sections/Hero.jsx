@@ -1,17 +1,12 @@
-// Hero.jsx — name, role, CTAs, ElectricLogo, social links, Galaxy background
+// Hero.jsx — name, role, CTAs, hero image, social links, Galaxy background
 import { Mail, ArrowDown, BookOpen } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { GithubIcon, InstagramIcon, LinkedinIcon } from '../ui/SocialIcons';
 import content from '../../data/content';
-import Galaxy from '../Galaxy';
-import ElectricLogo from '../ElectricLogo';
-import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 const { hero, meta } = content;
 
-export default function Hero({ theme }) {
-  const reduced = useReducedMotion();
-  const lightMode = theme === 'light';
+export default function Hero() {
 
   return (
     <section
@@ -19,35 +14,22 @@ export default function Hero({ theme }) {
       className="relative isolate min-h-dvh flex items-center overflow-hidden"
       aria-label="Introduction"
     >
-      {/* Background */}
-      <Galaxy
-        className="hero-galaxy"
-        lightMode={lightMode}
-        starColors={lightMode
-          ? ['#9A4A27', '#C4622D', '#76523D']
-          : ['#C4622D', '#E07A42', '#F0E0D6']}
-        opacity={lightMode ? 0.35 : 0.65}
-        mouseInteraction={false}
-        mouseRepulsion={false}
-        clickWarp={false}
-        disableAnimation={reduced}
-        aria-hidden="true"
-      />
+      <div className="hero-backdrop hero-backdrop--dark" aria-hidden="true" />
 
       <div className="relative z-10 max-w-content mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-16">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
 
           {/* Left — text */}
           <div className="flex flex-col gap-6">
-            <p className="text-accent text-sm font-semibold uppercase tracking-widest">
+            <p className="text-accent text-base font-semibold uppercase tracking-widest">
               {hero.greeting}
             </p>
 
             <h1 className="text-5xl sm:text-6xl font-bold text-ink leading-tight">{hero.name}</h1>
 
-            <p className="text-xl text-ink-muted font-medium">{hero.role}</p>
+            <p className="text-2xl text-ink-muted font-medium">{hero.role}</p>
 
-            <p className="text-base text-ink-muted max-w-lg leading-relaxed">
+            <p className="text-lg text-ink-muted max-w-lg leading-relaxed">
               {hero.valueStatement}
             </p>
 
@@ -57,7 +39,7 @@ export default function Hero({ theme }) {
                 href={hero.cta.primary.href}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl
                   bg-accent text-white font-semibold hover:bg-accent/90
-                  transition-colors duration-150 text-sm"
+                  transition-colors duration-150 text-base"
               >
                 {hero.cta.primary.label}
               </a>
@@ -67,7 +49,7 @@ export default function Hero({ theme }) {
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl
                   border border-border bg-surface text-ink font-semibold
                   hover:border-accent hover:text-accent
-                  transition-colors duration-150 text-sm"
+                  transition-colors duration-150 text-base"
               >
                 {hero.cta.secondary.label}
               </a>
@@ -76,7 +58,7 @@ export default function Hero({ theme }) {
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl
                   border border-border bg-surface text-ink font-semibold
                   hover:border-accent hover:text-accent
-                  transition-colors duration-150 text-sm"
+                  transition-colors duration-150 text-base"
               >
                 <BookOpen size={18} strokeWidth={1.75} aria-hidden />
                 {hero.cta.book.label}
@@ -90,7 +72,7 @@ export default function Hero({ theme }) {
                 aria-label="Email Gokulnath"
                 className="text-ink-muted hover:text-accent transition-colors"
               >
-                <Mail size={22} strokeWidth={1.75} />
+                <Mail size={24} strokeWidth={1.75} />
               </a>
               <a
                 href={meta.linkedin}
@@ -99,7 +81,7 @@ export default function Hero({ theme }) {
                 aria-label="LinkedIn"
                 className="text-ink-muted hover:text-accent transition-colors"
               >
-                <LinkedinIcon size={22} />
+                <LinkedinIcon size={24} />
               </a>
               <a
                 href={meta.github}
@@ -108,7 +90,7 @@ export default function Hero({ theme }) {
                 aria-label="GitHub"
                 className="text-ink-muted hover:text-accent transition-colors"
               >
-                <GithubIcon size={22} />
+                <GithubIcon size={24} />
               </a>
               <a
                 href={meta.instagram}
@@ -117,23 +99,26 @@ export default function Hero({ theme }) {
                 aria-label="Instagram"
                 className="text-ink-muted hover:text-accent transition-colors"
               >
-                <InstagramIcon size={22} />
+                <InstagramIcon size={24} />
               </a>
             </div>
           </div>
 
-          {/* Right — animated electric logo */}
+          {/* Right — hero image */}
           <div className="flex justify-center lg:justify-end">
-            <div className="w-72 h-72 sm:w-80 sm:h-80" aria-hidden="true">
-              <ElectricLogo
+            <div className="hero-portrait relative flex h-[25rem] w-[min(19rem,84vw)] items-end justify-center rounded-[9rem_9rem_1.5rem_1.5rem] sm:h-[29rem] sm:w-[22rem] lg:h-[32rem] lg:w-[24rem]">
+              <div className="hero-portrait__halo" aria-hidden="true" />
+              <span className="hero-portrait__eyebrow" aria-hidden="true">PORTFOLIO · 2026</span>
+              <img
                 src={hero.photo}
-                color="#C4622D"
-                glowColor="#E07A42"
-                scale={0.9}
-                interactive={!reduced}
-                speed={reduced ? 0 : 2.5}
-                className="w-full h-full"
+                alt="Gokulnath B"
+                width="2867"
+                height="3840"
+                className="hero-portrait__image relative z-10 h-[92%] w-[92%] object-contain object-bottom"
+                fetchPriority="high"
+                decoding="async"
               />
+              <span className="hero-portrait__caption" aria-hidden="true">PRODUCT · AI · ANALYTICS</span>
             </div>
           </div>
         </div>

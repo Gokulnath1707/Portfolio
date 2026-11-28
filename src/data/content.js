@@ -31,15 +31,13 @@ const content = {
       secondary: { label: 'Download Resume', href: '/resume.pdf' },
       book:      { label: 'Read My Book', href: '/poem-book' },
     },
-    photo:       '/images/gklog.png',
+    photo:       '/images/Gokul_hero.webp',
   },
 
   // ── About ─────────────────────────────────────────────────
   about: {
     bio: [
-      'I hold an MBA in Marketing & Analytics from Sri Sathya Sai Institute of Higher Learning and a BCA from NGM College. My work sits at the junction of product thinking, data, and software engineering.',
-      'At TCS, I support risk management operations — flagging issues early through data analysis and helping coordinate ongoing marketing campaigns. Before that, I interned at ShorterLoop, where I benchmarked ten PM platforms and built 30+ product management templates that went directly into their product library.',
-      'Outside of corporate work, I build websites for small businesses and have shipped projects ranging from an AI-powered Tamil literature chatbot to a full-stack alumni management system. I write Tamil poetry too — discipline in one craft sharpens thinking in another.',
+      'I am an MBA graduate in Marketing & Analytics and a BCA graduate, working where product thinking, data, and technology meet. At TCS, I support risk operations and marketing initiatives; outside work, I build practical web and AI products.',
     ],
     quickFacts: [
       { label: 'Location',      value: 'Bengaluru, India' },
